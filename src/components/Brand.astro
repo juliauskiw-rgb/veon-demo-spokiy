@@ -2,11 +2,12 @@
 // Client mark (cropped from the client's own logo, monochrome ink) + wordmark. Leads to the top of the page.
 interface Props { sub?: boolean; class?: string; }
 const { sub = true, class: cls } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 <a class:list={["brand", cls]} href="#top">
   <picture data-rec="R-SPD-02">
-    <source srcset="/img/logo-mark.webp" type="image/webp" />
-    <img class="brand__mark" src="/img/logo-mark.png" width="134" height="121" alt="" />
+    <source srcset={`${base}img/logo-mark.webp`} type="image/webp" />
+    <img class="brand__mark" src={`${base}img/logo-mark.png`} width="134" height="121" alt="" />
   </picture>
   <span class="brand__text">
     <span class="brand__name">Спокій</span>

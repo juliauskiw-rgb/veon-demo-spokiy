@@ -3,9 +3,11 @@ import "../styles/tokens.css";
 import "../styles/fonts.css";
 import "../styles/global.css";
 import "../styles/site.css";
+import notoCyr from "../assets/fonts/notosans-cyrillic.woff2?url";
 
 interface Props { lang: string; title: string; description: string; canonical?: string; }
 const { lang, title, description, canonical } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 <!doctype html>
 <html lang={lang}>
@@ -16,8 +18,8 @@ const { lang, title, description, canonical } = Astro.props;
     <title>{title}</title>
     <meta name="description" content={description} data-rec="R-SEO-04" />
     <meta name="theme-color" content="#F4F2F5" />
-    <link rel="icon" href="/img/logo-mark.png" type="image/png" />
-    <link rel="preload" href="/fonts/notosans-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={`${base}img/logo-mark.png`} type="image/png" />
+    <link rel="preload" href={notoCyr} as="font" type="font/woff2" crossorigin />
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
