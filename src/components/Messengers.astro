@@ -1,0 +1,12 @@
+---
+// Secondary channels from client.json: Viber, WhatsApp, optional e-mail. Outlined, always labelled.
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+interface Props { tone?: "light" | "night"; email?: boolean; class?: string; }
+const { tone = "light", email = false, class: cls } = Astro.props;
+---
+<ul class:list={["channels", `channels--${tone}`, cls]} role="list">
+  <li><a class="btn-line" href={contacts.viber}><Icon name="viber" /><span>Viber</span></a></li>
+  <li><a class="btn-line" href={contacts.whatsapp} rel="noopener"><Icon name="whatsapp" /><span>WhatsApp</span></a></li>
+  {email && <li><a class="btn-line" href={contacts.emailHref}><Icon name="mail" /><span>{contacts.email}</span></a></li>}
+</ul>

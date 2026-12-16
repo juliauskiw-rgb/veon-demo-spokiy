@@ -1,0 +1,31 @@
+---
+// Typographic index of the six business lines (company.business_lines, products_services, S-F012).
+import CallButton from "./CallButton.astro";
+import FutureLink from "./FutureLink.astro";
+const groups = [
+  { name: "Організація похорону", text: "будь-якого рівня, зокрема VIP-похорон: місце на кладовищі, катафалк і ритуальний транспорт, зал прощання." },
+  { name: "Кремація", text: "кремація тіла, зал прощання, урни для праху." },
+  { name: "Вантаж 200 і репатріація", text: "перевезення і репатріація загиблих та померлих: зустріч, відправлення, оформлення." },
+  { name: "Салон ритуальних товарів", text: "труни, вінки з живих квітів і ритуальна флористика, хрести, одяг для померлих, ритуальна атрибутика." },
+  { name: "Догляд за могилами", text: "оформлення і благоустрій могил, пам'ятники, догляд." },
+  { name: "Поховання тварин", text: "умови і порядок розповімо телефоном." },
+];
+---
+<section id="services" class="section services" aria-labelledby="services-title">
+  <div class="container">
+    <h2 id="services-title">Від прощання до догляду за могилою</h2>
+    <ul class="index" role="list">
+      {groups.map((g) => (
+        <li class="index__row">
+          <h3 class="index__name"><FutureLink>{g.name}</FutureLink></h3>
+          <p class="index__text">{g.text}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="services__also">Також беремо на себе зберігання і бальзамування тіла, поминальні обіди в усіх районах Києва, автобус для близьких, шатро, ліфт для опускання труни, носіїв, юридичні послуги.</p>
+    <div class="section__end">
+      <CallButton label="Зателефонувати й запитати про послугу" />
+      <FutureLink>Усі послуги</FutureLink>
+    </div>
+  </div>
+</section>

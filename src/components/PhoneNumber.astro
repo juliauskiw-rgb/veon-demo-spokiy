@@ -1,0 +1,9 @@
+---
+// The number set in the display face; readable so it can be dialled from another phone (ux §8).
+import { contacts } from "../data/site";
+interface Props { lines?: boolean; class?: string; }
+const { lines = true, class: cls } = Astro.props;
+---
+<a class:list={["phone-num", cls]} href={contacts.phoneHref}>
+  {lines ? contacts.phoneLines.map((l) => <span class="phone-num__line">{l}</span>) : contacts.phoneText}
+</a>

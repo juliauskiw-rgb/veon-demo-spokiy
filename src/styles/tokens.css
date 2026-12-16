@@ -1,0 +1,86 @@
+/* Hallmark · shape: split 8+4, night call column beside the whole page, landing in full-width contacts · genre: editorial · theme: custom · job: book · idea: "Від вас — один дзвінок, решту беремо на себе: вузька темна «ваша» колонка з однією дією і широка світла «наша» з усією роботою служби" · vibe: "тихо, ясно, гідно, поруч уночі"
+ * paper: #F4F2F5 · accent: #6B2C66 · display: EB Garamond · body: Noto Sans · hero: типографічний, 8+4, праворуч нічна колонка з номером у два рядки · nav: світла шапка з 5 якорями й номером · footer: світлий компактний із контактами · surface: absolute · imagery: none · signature: темна колонка з номером гарамондом, що йде поруч усієї сторінки і стає нижньою панеллю на телефоні
+ * axes: light/roman-serif/chromatic-magenta · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the call column is carried beside every section and opens into full-width contacts */
+/* Hallmark · waive 7b · --color-surface #FFFFFF, --color-on-accent #FFFFFF · approved concept §5 and veon-concept colors fix pure white for cards and text on the call colour (9,6:1) */
+/* Hallmark · answered F4 · one call action, two grounds: the night column needs the dawn fill for contrast (concept §5 «Кнопки»), the same action and label everywhere */
+/* Hallmark · waive 39b · a.btn-call 56px · concept §5 «Кнопки»: primary call button 56 px high for an older audience at night, secondary 48 px */
+/* Hallmark · waive 49b · callcol phone «+38 (067) / 909 77 17» · concept §5: the number is set in two lines on purpose (signature) */
+/* Hallmark · waive 78 · h2 44px under h1 56px · concept §5 «Шкала»: approved scale 1.25 from 18 px (14 · 18 · 22 · 28 · 35 · 44 · 56) */
+/* Hallmark · answered F20 · the package contents are the client's list (C-122: seven items), the count is not ours to change */
+/* Client design tokens — only from design/concept.md (veon-concept colors, fonts; §5 scale, grid, motion). */
+:root {
+  /* colour roles */
+  --color-bg: #F4F2F5;
+  --color-surface: #FFFFFF;
+  --color-text: #211A25;
+  --color-muted: #5D5462;
+  --color-line: #D8D2DB;
+  --color-border: #8C8291;
+  --color-night: #2A2130;
+  --color-on-night: #F4F2F5;
+  --color-on-night-muted: #BDB2C2;
+  --color-accent: #6B2C66;
+  --color-accent-hover: #57224F;
+  --color-on-accent: #FFFFFF;
+  --color-accent-ink: var(--color-on-accent);
+  --color-dawn: #EAD4E4;
+  --color-dawn-hover: color-mix(in srgb, var(--color-dawn) 84%, var(--color-night));
+  --color-night-line: color-mix(in srgb, var(--color-on-night) 24%, var(--color-night));
+  --color-night-tint: color-mix(in srgb, var(--color-on-night) 8%, var(--color-night));
+
+  /* type */
+  --font-display: "EB Garamond", "EB Garamond Fallback", Georgia, "Times New Roman", serif;
+  --font-body: "Noto Sans", "Noto Sans Fallback", Arial, system-ui, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-22: 1.375rem;
+  --fs-28: 1.75rem;
+  --fs-35: 2.1875rem;
+  --fs-44: 2.75rem;
+  --fs-56: 3.5rem;
+  --lh-text: 1.6;
+  --lh-head: 1.15;
+  --measure: 66ch;
+
+  /* grid and space (8 px rhythm) */
+  --container: 1240px;
+  --gutter: 20px;
+  --gap: 24px;
+  --space: var(--gutter);
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-5: 40px;
+  --s-6: 48px;
+  --s-9: 72px;
+  --s-12: 96px;
+  --s-16: 128px;
+  --section-gap: var(--s-9);
+  --radius: 6px;
+  --header-h: 64px;
+  --bar-h: 72px;
+  --btn-h: 56px;
+  --btn-h-2: 48px;
+  --icon: 20px;
+  --stroke: 1.5px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 420ms;
+  --dur-press: 120ms;
+  --dur-hover: 160ms;
+  --dur-tip: 180ms;
+  --dur-menu: 220ms;
+  --dur-tab: 240ms;
+  --reveal-y: 6px;
+  --reveal-step: 60ms;
+}
+@media (min-width: 768px) {
+  :root { --gutter: 32px; --reveal-y: 12px; --reveal-step: 100ms; }
+}
+@media (min-width: 1024px) {
+  :root { --gutter: 48px; --header-h: 80px; --section-gap: var(--s-16); }
+}

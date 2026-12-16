@@ -1,0 +1,10 @@
+---
+// Night bar under the thumb (≤ 1023 px): the same «ваша» column, R-UX-01 / G-R005.
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+---
+<nav class="mbar" aria-label="Швидкий зв'язок" data-rec="G-R005,R-UX-01">
+  <a class="mbar__call" href={contacts.phoneHref}><Icon name="phone" /><span>Зателефонувати</span></a>
+  <a class="mbar__msg" href={contacts.viber}><Icon name="viber" /><span>Viber</span></a>
+  <a class="mbar__msg" href={contacts.whatsapp} rel="noopener"><Icon name="whatsapp" /><span>WhatsApp</span></a>
+</nav>

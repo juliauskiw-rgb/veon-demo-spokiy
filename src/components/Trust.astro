@@ -1,0 +1,30 @@
+---
+// Про нас: verifiable specifics only (C-128, S-F001, S-F010, S-F011, S-F009). No reviews or counters (S-F020).
+import CallButton from "./CallButton.astro";
+import FutureLink from "./FutureLink.astro";
+---
+<section id="trust" class="section trust" aria-labelledby="trust-title">
+  <div class="container">
+    <h2 id="trust-title">Офіс на вул. Кропивницького, 18</h2>
+    <div class="trust__grid">
+      <div class="trust__main">
+        <p class="trust__lead">Ритуальний дім «Спокій» працює у власному офісі в Києві. Прийти можна за попередньою домовленістю телефоном.</p>
+        <p>Ритуальні послуги в Києві й області надаємо понад 15 років. Приміщення для зберігання тіла — під цілодобовою охороною.</p>
+        <p class="trust__advice">Перевіряйте адресу і документи служби, до якої звертаєтесь. Наш офіс — на вул. Кропивницького, 18.</p>
+      </div>
+      <div class="trust__side">
+        <h3 class="trust__h">Як ми працюємо</h3>
+        <ul class="principles" role="list">
+          <li>Делікатно і ненав'язливо</li>
+          <li>Точно виконуємо побажання родини</li>
+          <li>Чесна цінова політика</li>
+          <li>З повагою до традицій і віросповідань</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section__end">
+      <CallButton label="Домовитися про візит" context="до офісу" />
+      <FutureLink>Про нас</FutureLink>
+    </div>
+  </div>
+</section>

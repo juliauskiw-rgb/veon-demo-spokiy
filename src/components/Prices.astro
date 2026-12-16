@@ -1,0 +1,60 @@
+---
+// Ціни: switch «Похорон / Кремація» (tabs with JS; without JS both sets are shown one under another).
+// Facts: C-122, C-123, C-124 (packages), C-125 (note), C-126 (credit), C-127 + S-F005 (social programme).
+import CallButton from "./CallButton.astro";
+import FutureLink from "./FutureLink.astro";
+import { packages } from "../data/site";
+const sets = [
+  { key: "funeral", ...packages.funeral },
+  { key: "cremation", ...packages.cremation },
+] as const;
+---
+<section id="prices" class="section prices" aria-labelledby="prices-title" data-rec="R-SEO-02,R-UX-06">
+  <div class="container">
+    <h2 id="prices-title">Ціни на похорон і кремацію — від 15 000 грн</h2>
+
+    <div class="tabs" data-tabs>
+      <div class="tabs__list" role="tablist" aria-label="Вид прощання" hidden data-tablist>
+        {sets.map((s, i) => (
+          <button class="tabs__tab" type="button" role="tab" id={`tab-${s.key}`} aria-controls={`panel-${s.key}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{s.label}</button>
+        ))}
+        <span class="tabs__ind" aria-hidden="true"></span>
+      </div>
+
+      {sets.map((s) => (
+        <div class="tabs__panel" id={`panel-${s.key}`} role="region" aria-label={s.label} data-panel>
+          <p class="tabs__title">{s.label}</p>
+          <div class="pkgs">
+            <article class="pkg pkg--base" aria-labelledby={`${s.key}-min`}>
+              <h3 id={`${s.key}-min`}>Мінімальний</h3>
+              <p class="pkg__price"><span class="pkg__from">від</span> 15 000 <span class="pkg__cur">грн</span></p>
+              <p class="pkg__lead">У пакет входить:</p>
+              <ul class="pkg__list" role="list">{s.minimal.map((x) => <li>{x}</li>)}</ul>
+              <CallButton label="Зателефонувати щодо пакета" context={`«Мінімальний», ${s.label.toLowerCase()}`} />
+            </article>
+            <article class="pkg pkg--plus" aria-labelledby={`${s.key}-std`}>
+              <h3 id={`${s.key}-std`}>Стандартний</h3>
+              <p class="pkg__price"><span class="pkg__from">від</span> 19 500 <span class="pkg__cur">грн</span></p>
+              <p class="pkg__lead">Усе з «Мінімального», а також:</p>
+              <ul class="pkg__list pkg__list--plus" role="list">{s.standard.map((x) => <li>{x}</li>)}</ul>
+              <CallButton label="Зателефонувати щодо пакета" context={`«Стандартний», ${s.label.toLowerCase()}`} />
+            </article>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <p class="prices__note">Ціни інформаційні; кожне замовлення розраховується індивідуально.</p>
+
+    <div class="pay">
+      <h3 id="pay-title" class="pay__title">Оплата частинами і пільги</h3>
+      <p>Оплата частинами: внесок 50%, решта — до 4 місяців.</p>
+      <p>Соціальна програма: гнучка система знижок і пільги учасникам бойових дій.</p>
+      <ul class="more-list" role="list">
+        <li><FutureLink>Усі ціни</FutureLink></li>
+        <li><FutureLink>Похорон у кредит</FutureLink></li>
+        <li><FutureLink>Соціальна програма</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+</section>

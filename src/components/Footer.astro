@@ -1,0 +1,34 @@
+---
+import Brand from "./Brand.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, nav } from "../data/site";
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <Brand />
+      <p>{contacts.address}<br />{contacts.hours}</p>
+    </div>
+    <ul class="site-footer__contacts" role="list">
+      <li><a href={contacts.phoneHref}>{contacts.phoneText}</a></li>
+      <li><a href={contacts.emailHref}>{contacts.email}</a></li>
+      <li><a href={contacts.viber}>Viber</a></li>
+      <li><a href={contacts.whatsapp} rel="noopener">WhatsApp</a></li>
+    </ul>
+    <nav class="site-footer__nav" aria-label="Розділи сторінки (футер)">
+      <ul role="list">
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <ul class="site-footer__future" role="list">
+      <li><FutureLink>Поради та документи</FutureLink></li>
+      <li><FutureLink>Салон товарів</FutureLink></li>
+      <li><FutureLink>Політика конфіденційності</FutureLink></li>
+    </ul>
+    <div class="langs site-footer__langs" role="group" aria-label="Мова сайту">
+      <span class="langs__current" aria-current="true">UK</span>
+      <FutureLink>RU</FutureLink>
+      <FutureLink>EN</FutureLink>
+    </div>
+  </div>
+</footer>

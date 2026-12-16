@@ -1,0 +1,11 @@
+---
+// Primary action of the page: the only element that uses the call colour (concept §5 «Кнопки»).
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+interface Props { tone?: "light" | "night"; label?: string; context?: string; wide?: boolean; class?: string; rec?: string; }
+const { tone = "light", label = "Зателефонувати", context, wide = false, class: cls, rec } = Astro.props;
+---
+<a class:list={["btn-call", `btn-call--${tone}`, { "btn-call--wide": wide }, cls]} href={contacts.phoneHref} data-rec={rec}>
+  <Icon name="phone" />
+  <span>{label}{context && <span class="visually-hidden"> {context}</span>}</span>
+</a>

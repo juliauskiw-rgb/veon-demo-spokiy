@@ -1,0 +1,36 @@
+---
+// «Ваша» колонка opens to full width: number, channels, address (C-128), districts (C-129, geography).
+import CallButton from "./CallButton.astro";
+import Messengers from "./Messengers.astro";
+import PhoneNumber from "./PhoneNumber.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, districts } from "../data/site";
+const groups = [
+  { title: "Правий берег", items: districts.right },
+  { title: "Лівий берег", items: districts.left },
+  { title: "Київська область", items: districts.region, tail: "та інші міста" },
+];
+---
+<section id="contacts" class="section contacts" aria-labelledby="contacts-title">
+  <div class="container contacts__grid">
+    <div class="contacts__call">
+      <h2 id="contacts-title">Контакти: цілодобово, без вихідних</h2>
+      <PhoneNumber class="contacts__phone" />
+      <CallButton tone="night" />
+      <Messengers tone="night" email class="contacts__channels" />
+      <p class="contacts__addr"><span class="contacts__label">Офіс:</span> {contacts.address}. Візит — за попередньою домовленістю телефоном.</p>
+    </div>
+    <div class="contacts__geo">
+      <h3>Працюємо в усіх районах Києва та в області</h3>
+      {groups.map((g) => (
+        <div class="geo">
+          <h4 class="geo__title">{g.title}</h4>
+          <ul class="geo__list" role="list">
+            {g.items.map((d) => <li><FutureLink>{d}</FutureLink></li>)}
+            {g.tail && <li class="geo__tail">{g.tail}</li>}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

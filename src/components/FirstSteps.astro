@@ -1,0 +1,32 @@
+---
+// «Що робити зараз»: your one step, then our three (S-F002, S-F003, S-F012, C-122…C-124).
+import CallButton from "./CallButton.astro";
+import FutureLink from "./FutureLink.astro";
+---
+<section id="first-steps" class="section steps" aria-labelledby="steps-title" data-rec="R-UX-04">
+  <div class="container">
+    <h2 id="steps-title">Що робити зараз</h2>
+    <ol class="steps__list" role="list" data-steps>
+      <li class="step step--you" style="--i:0">
+        <span class="step__num" aria-hidden="true">1</span>
+        <div class="step__body">
+          <p><strong>Ви</strong> телефонуєте — ми відповідаємо цілодобово, без вихідних.</p>
+          <CallButton context="у ритуальну службу «Спокій»" />
+        </div>
+      </li>
+      <li class="step" style="--i:1">
+        <span class="step__num" aria-hidden="true">2</span>
+        <div class="step__body"><p><strong>Агент</strong> приїжджає за адресою — безкоштовно.</p></div>
+      </li>
+      <li class="step" style="--i:2">
+        <span class="step__num" aria-hidden="true">3</span>
+        <div class="step__body"><p><strong>Ми</strong> оформлюємо документи: морг, РАЦС, медзаклади, поліція; за потреби — зберігання тіла від доби до кількох тижнів.</p></div>
+      </li>
+      <li class="step" style="--i:3">
+        <span class="step__num" aria-hidden="true">4</span>
+        <div class="step__body"><p><strong>Разом</strong> обираємо пакет і деталі прощання.</p></div>
+      </li>
+    </ol>
+    <p class="more"><FutureLink>Докладний порядок дій</FutureLink></p>
+  </div>
+</section>

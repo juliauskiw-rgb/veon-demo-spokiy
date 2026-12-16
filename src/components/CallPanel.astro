@@ -1,0 +1,17 @@
+---
+// «Ваша» колонка: one action only. ≥1200 px — full-height night column beside the page (inner part sticky);
+// 768–1199 — night plate beside the hero text; < 768 — full-width plate under the hero sentence.
+import CallButton from "./CallButton.astro";
+import Messengers from "./Messengers.astro";
+import PhoneNumber from "./PhoneNumber.astro";
+import { contacts } from "../data/site";
+---
+<aside class="callcol" aria-label="Зателефонувати" data-rec="G-R005,R-UX-01,M-R005">
+  <div class="callcol__inner">
+    <p class="callcol__hours">{contacts.hours}</p>
+    <PhoneNumber class="callcol__phone" />
+    <CallButton tone="night" wide />
+    <Messengers tone="night" class="callcol__channels" />
+    <p class="callcol__note">Виїзд агента — безкоштовно</p>
+  </div>
+</aside>

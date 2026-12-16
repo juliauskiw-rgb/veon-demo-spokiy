@@ -1,0 +1,52 @@
+---
+import Brand from "./Brand.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import Messengers from "./Messengers.astro";
+import PhoneNumber from "./PhoneNumber.astro";
+import CallButton from "./CallButton.astro";
+import { contacts, nav } from "../data/site";
+---
+<header class="site-header" data-header>
+  <div class="container site-header__row">
+    <Brand />
+    <nav class="site-nav" aria-label="Розділи сторінки">
+      <ul role="list">
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <p class="site-header__phone">
+      <a href={contacts.phoneHref}>{contacts.phoneText}</a>
+      <span>цілодобово</span>
+    </p>
+    <div class="site-header__actions">
+      <a class="hbtn hbtn--call" href={contacts.phoneHref}><Icon name="phone" /><span>Дзвінок</span></a>
+      <button class="hbtn hbtn--menu" type="button" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false" data-menu-open data-rec="R-UX-07"><Icon name="menu" /><span>Меню</span></button>
+    </div>
+  </div>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Меню">
+  <div class="menu__inner container">
+    <div class="menu__top">
+      <Brand sub={false} />
+      <button class="hbtn" type="button" data-menu-close><Icon name="close" /><span>Закрити</span></button>
+    </div>
+    <nav aria-label="Розділи сторінки (меню)">
+      <ul class="menu__nav" role="list">
+        {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="menu__call">
+      <p class="menu__hours">{contacts.hours}</p>
+      <PhoneNumber lines={false} class="menu__phone" />
+      <CallButton wide />
+      <Messengers />
+    </div>
+    <div class="langs" role="group" aria-label="Мова сайту">
+      <span class="langs__current" aria-current="true">UK</span>
+      <FutureLink>RU</FutureLink>
+      <FutureLink>EN</FutureLink>
+    </div>
+  </div>
+</dialog>

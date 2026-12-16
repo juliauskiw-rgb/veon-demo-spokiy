@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import FirstSteps from "../components/FirstSteps.astro";
+import Prices from "../components/Prices.astro";
+import Services from "../components/Services.astro";
+import Trust from "../components/Trust.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+
+const title = "Ритуальна служба Київ цілодобово — ціни на похорон | Спокій";
+const description = "Ритуальний дім «Спокій»: організація похорону і кремація в Києві та області. Цілодобово, виїзд агента безкоштовно. Пакети від 15 000 грн.";
+---
+<Base lang="uk" title={title} description={description}>
+  <Header slot="header" />
+  <div class="split">
+    <Hero />
+    <FirstSteps />
+    <Prices />
+    <Services />
+    <Trust />
+  </div>
+  <Contacts />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>
